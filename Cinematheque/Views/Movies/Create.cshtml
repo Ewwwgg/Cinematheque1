@@ -1,0 +1,40 @@
+@model Cinematheque.Models.Movie
+
+@{
+    ViewData["Title"] = "Додати фільм";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-primary bg-gradient text-white text-center py-4 rounded-top-4">
+                    <h2 class="mb-0 fw-bold">🎬 Додати новий фільм</h2>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Create">
+                        <div class="form-floating mb-4">
+                            <input asp-for="Title" class="form-control" id="floatingTitle" placeholder="Введіть назву фільму" />
+                            <label asp-for="Title" for="floatingTitle">Назва фільму</label>
+                            <span asp-validation-for="Title" class="text-danger small mt-1 d-block"></span>
+                        </div>
+                        
+                        <div class="form-floating mb-4">
+                            <select asp-for="DirectorId" class="form-select" id="floatingDirector" asp-items="ViewBag.Directors"></select>
+                            <label asp-for="DirectorId" for="floatingDirector">Оберіть режисера</label>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-5">
+                            <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill shadow-sm">
+                                💾 Зберегти
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-5 rounded-pill">
+                                ❌ Відмінити
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
